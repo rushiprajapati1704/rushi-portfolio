@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rushi Prajapati — Software Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0c10; --surface: #111318; --border: rgba(255,255,255,0.07);
+      --accent: #00e5ff; --accent2: #ff6b35; --text: #e8eaf0; --muted: #7a7f8e; --heading: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; cursor: none; }
+    .cursor { width:12px;height:12px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform 0.1s ease;mix-blend-mode:difference; }
+    .cursor-ring { width:36px;height:36px;border:1.5px solid var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all 0.15s ease;opacity:0.5; }
+    body::before { content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:0.35; }
+    nav { position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,12,16,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border); }
+    .nav-logo { font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--heading);letter-spacing:-0.5px; }
+    .nav-logo span { color:var(--accent); }
+    .nav-links { display:flex;gap:36px;list-style:none; }
+    .nav-links a { font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:0.05em;transition:color 0.2s; }
+    .nav-links a:hover { color:var(--accent); }
+    #hero { min-height:100vh;display:flex;align-items:center;padding:120px 60px 80px;position:relative;overflow:hidden; }
+    .hero-grid-bg { position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 60% 50%,black 30%,transparent 80%); }
+    .hero-glow { position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(0,229,255,0.07) 0%,transparent 70%);right:-100px;top:50%;transform:translateY(-50%);pointer-events:none; }
+    .hero-content { position:relative;z-index:2;max-width:900px; }
+    .hero-tag { display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:28px;padding:6px 14px;border:1px solid rgba(0,229,255,0.25);border-radius:2px;background:rgba(0,229,255,0.04);opacity:0;animation:fadeUp 0.6s 0.2s forwards; }
+    .hero-tag::before { content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite; }
+    h1 { font-family:'Syne',sans-serif;font-size:clamp(52px,8vw,96px);font-weight:800;line-height:0.95;letter-spacing:-3px;color:var(--heading);opacity:0;animation:fadeUp 0.7s 0.35s forwards; }
+    h1 .accent-line { color:var(--accent);display:block; }
+    .hero-sub { margin-top:28px;font-size:18px;font-weight:300;color:var(--muted);line-height:1.7;max-width:580px;opacity:0;animation:fadeUp 0.7s 0.5s forwards; }
+    .hero-sub strong { color:var(--text);font-weight:500; }
+    .hero-cta { margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.7s 0.65s forwards; }
+    .btn-primary { padding:14px 32px;background:var(--accent);color:#000;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.06em;text-decoration:none;border-radius:2px;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px; }
+    .btn-primary:hover { background:#fff;transform:translateY(-2px); }
+    .btn-outline { padding:14px 32px;border:1px solid var(--border);color:var(--text);font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.06em;text-decoration:none;border-radius:2px;transition:all 0.2s; }
+    .btn-outline:hover { border-color:var(--accent);color:var(--accent);transform:translateY(-2px); }
+    .hero-stats { margin-top:72px;display:flex;gap:48px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:40px;opacity:0;animation:fadeUp 0.7s 0.8s forwards; }
+    .stat-num { font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--heading);line-height:1; }
+    .stat-num span { color:var(--accent); }
+    .stat-label { font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px; }
+    section { padding:100px 60px; }
+    .section-label { font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:16px; }
+    .section-title { font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,48px);font-weight:800;color:var(--heading);letter-spacing:-1.5px;margin-bottom:60px;line-height:1.1; }
+    #skills { background:var(--surface); }
+    .skills-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px; }
+    .skill-card { background:var(--bg);padding:28px 32px;transition:all 0.25s;border:1px solid transparent;position:relative;overflow:hidden; }
+    .skill-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:opacity 0.25s; }
+    .skill-card:hover { border-color:var(--border);transform:translateY(-3px); }
+    .skill-card:hover::before { opacity:1; }
+    .skill-icon { font-size:28px;margin-bottom:14px;display:block; }
+    .skill-name { font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--heading);margin-bottom:8px; }
+    .skill-tags { display:flex;flex-wrap:wrap;gap:6px;margin-top:10px; }
+    .tag { font-family:'DM Mono',monospace;font-size:11px;padding:3px 10px;background:rgba(0,229,255,0.06);color:var(--muted);border-radius:2px;border:1px solid rgba(0,229,255,0.1); }
+    .exp-timeline { position:relative; }
+    .exp-timeline::before { content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent); }
+    .exp-item { padding:0 0 56px 40px;position:relative;opacity:0;transform:translateX(-20px);transition:all 0.5s ease; }
+    .exp-item.visible { opacity:1;transform:translateX(0); }
+    .exp-dot { position:absolute;left:-5px;top:6px;width:11px;height:11px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent); }
+    .exp-date { font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:0.08em;margin-bottom:8px; }
+    .exp-role { font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--heading);margin-bottom:4px; }
+    .exp-company { font-size:14px;color:var(--muted);margin-bottom:16px; }
+    .exp-points { list-style:none;display:flex;flex-direction:column;gap:8px; }
+    .exp-points li { font-size:15px;color:var(--text);line-height:1.6;padding-left:18px;position:relative;font-weight:300; }
+    .exp-points li::before { content:'→';position:absolute;left:0;color:var(--accent);font-size:13px; }
+    #projects { background:var(--surface); }
+    .projects-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2px; }
+    .project-card { background:var(--bg);padding:36px;position:relative;overflow:hidden;transition:all 0.3s;border:1px solid transparent; }
+    .project-card:hover { border-color:rgba(0,229,255,0.15);transform:translateY(-4px); }
+    .project-card::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 0.3s; }
+    .project-card:hover::after { transform:scaleX(1); }
+    .project-num { font-family:'Syne',sans-serif;font-size:64px;font-weight:800;color:rgba(255,255,255,0.04);position:absolute;top:20px;right:28px;line-height:1;pointer-events:none; }
+    .project-name { font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--heading);margin-bottom:12px; }
+    .project-desc { font-size:14px;color:var(--muted);line-height:1.7;font-weight:300;margin-bottom:20px; }
+    .project-stack { display:flex;flex-wrap:wrap;gap:6px; }
+    .project-link { display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);text-decoration:none;letter-spacing:0.05em;transition:gap 0.2s; }
+    .project-link:hover { gap:10px; }
+    .dsa-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px;margin-bottom:40px; }
+    .dsa-card { background:var(--surface);padding:28px;text-align:center;border:1px solid var(--border);transition:all 0.2s; }
+    .dsa-card:hover { border-color:var(--accent); }
+    .dsa-num { font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--accent);line-height:1; }
+    .dsa-platform { font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:6px; }
+    .dsa-detail { font-size:13px;color:var(--text);margin-top:4px;font-weight:300; }
+    #contact { background:var(--surface);text-align:center; }
+    .contact-email { font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,52px);font-weight:800;color:var(--heading);letter-spacing:-1px;text-decoration:none;display:inline-block;transition:color 0.2s;border-bottom:2px solid var(--accent);padding-bottom:4px; }
+    .contact-email:hover { color:var(--accent); }
+    .contact-links { display:flex;justify-content:center;gap:24px;margin-top:40px;flex-wrap:wrap; }
+    .contact-link { font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:0.06em;padding:10px 24px;border:1px solid var(--border);border-radius:2px;transition:all 0.2s; }
+    .contact-link:hover { color:var(--accent);border-color:var(--accent); }
+    footer { padding:24px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center; }
+    footer span { font-family:'DM Mono',monospace;font-size:12px;color:var(--muted); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+    @media(max-width:768px){nav{padding:16px 24px;}.nav-links{display:none;}section{padding:70px 24px;}#hero{padding:100px 24px 60px;}.hero-stats{gap:32px;}footer{flex-direction:column;gap:12px;text-align:center;padding:20px 24px;}}
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <nav>
+    <div class="nav-logo">rushi<span>.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#competitive">dsa</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </nav>
+  <section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Available for opportunities</div>
+      <h1>Rushi<span class="accent-line">Prajapati.</span></h1>
+      <p class="hero-sub">Full-Stack Software Engineer specializing in <strong>TypeScript, Angular, React & Node.js</strong>. I build fast, reliable web applications and love solving hard problems — <strong>1000+ problems</strong> solved to prove it.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects →</a>
+        <a href="mailto:prajapatirushi1704@gmail.com" class="btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num" id="s1">1000<span>+</span></div><div class="stat-label">Problems Solved</div></div>
+        <div class="stat-item"><div class="stat-num" id="s2">1508</div><div class="stat-label">LeetCode Max Rating</div></div>
+        <div class="stat-item"><div class="stat-num">8.77</div><div class="stat-label">CGPA / 10</div></div>
+        <div class="stat-item"><div class="stat-num">3<span>+</span></div><div class="stat-label">Years Building</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="skills">
+    <div class="section-label">what I work with</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon">⚡</span><div class="skill-name">Frontend</div><div class="skill-tags"><span class="tag">Angular</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div></div>
+      <div class="skill-card"><span class="skill-icon">🛠</span><div class="skill-name">Backend</div><div class="skill-tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span></div></div>
+      <div class="skill-card"><span class="skill-icon">🗄️</span><div class="skill-name">Database</div><div class="skill-tags"><span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">Schema Design</span></div></div>
+      <div class="skill-card"><span class="skill-icon">🧪</span><div class="skill-name">Testing</div><div class="skill-tags"><span class="tag">Jasmine</span><span class="tag">Karma</span><span class="tag">Unit Testing</span><span class="tag">TDD</span></div></div>
+      <div class="skill-card"><span class="skill-icon">🔧</span><div class="skill-name">Dev Tools</div><div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">npm</span><span class="tag">CI/CD</span><span class="tag">Agile</span></div></div>
+      <div class="skill-card"><span class="skill-icon">🧠</span><div class="skill-name">CS Fundamentals</div><div class="skill-tags"><span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">System Design</span><span class="tag">C++</span></div></div>
+    </div>
+  </section>
+  <section id="experience">
+    <div class="section-label">// where I've worked</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-timeline">
+      <div class="exp-item"><div class="exp-dot"></div><div class="exp-date">2024 – Present</div><div class="exp-role">System Engineer (PRIME)</div><div class="exp-company">Tata Consultancy Services</div><ul class="exp-points"><li>Contributing to a core TCS product at enterprise scale in a large shared codebase.</li><li>Collaborating across Agile sprints — code reviews, iterative delivery, cross-team communication.</li><li>Applying OOP and clean code principles in production engineering.</li></ul></div>
+      <div class="exp-item"><div class="exp-dot"></div><div class="exp-date">2023 – 2024</div><div class="exp-role">Software Engineer</div><div class="exp-company">Paul Meason Consulting</div><ul class="exp-points"><li>Owned full-stack E-Basket platform end-to-end: Angular frontend, Node/Express APIs, MongoDB.</li><li>Improved payment & product performance through profiling and bottleneck refactoring.</li><li>Wrote comprehensive unit tests with Jasmine & Karma — significantly increased coverage.</li><li>Implemented secure authentication and third-party payment API integrations.</li></ul></div>
+      <div class="exp-item"><div class="exp-dot"></div><div class="exp-date">2022 – 2023</div><div class="exp-role">Software Engineer Intern</div><div class="exp-company">Paul Meason Consulting</div><ul class="exp-points"><li>Built the E-Cart application with Angular, TypeScript, REST APIs, and authentication flows.</li><li>Learned Agile workflows, test-driven development, and advanced JavaScript patterns.</li></ul></div>
+    </div>
+  </section>
+  <section id="projects">
+    <div class="section-label">// what I've built</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card"><div class="project-num">01</div><div class="project-name">GoldBooks</div><p class="project-desc">Full-stack inventory management app solving a real-world problem. Designed RESTful APIs, MongoDB schemas, and a clean Angular frontend — full ownership from idea to deployment.</p><div class="project-stack"><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div></div>
+      <div class="project-card"><div class="project-num">02</div><div class="project-name">E-Cart Platform</div><p class="project-desc">Production-grade e-commerce platform with product management, cart, authentication, and payment flows. Full-stack engineering in a SaaS-style architecture.</p><div class="project-stack"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">APIs</span></div></div>
+      <div class="project-card"><div class="project-num">03</div><div class="project-name">Sorting Visualizer</div><p class="project-desc">Interactive real-time visualization of sorting algorithms. Demonstrates deep understanding of algorithm complexity and DOM performance optimization.</p><div class="project-stack"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><a href="https://rushiprajapati1704.github.io/Sorting-Visualizer/" target="_blank" class="project-link">Live Demo ↗</a></div>
+      <div class="project-card"><div class="project-num">04</div><div class="project-name">Pathfinding Visualizer</div><p class="project-desc">Graph traversal visualizer implementing BFS, DFS, and Dijkstra's algorithm with real-time animation. Mastery of graphs and algorithmic thinking.</p><div class="project-stack"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><a href="https://rushiprajapati1704.github.io/GraphViz/" target="_blank" class="project-link">Live Demo ↗</a></div>
+    </div>
+  </section>
+  <section id="competitive">
+    <div class="section-label">// problem solving</div>
+    <h2 class="section-title">Competitive Programming</h2>
+    <div class="dsa-grid">
+      <div class="dsa-card"><div class="dsa-num">1000+</div><div class="dsa-platform">Total Solved</div><div class="dsa-detail">LeetCode · HackerRank · GFG</div></div>
+      <div class="dsa-card"><div class="dsa-num">1508</div><div class="dsa-platform">LeetCode</div><div class="dsa-detail">Max Rating · 3★</div></div>
+      <div class="dsa-card"><div class="dsa-num">#9</div><div class="dsa-platform">GeeksForGeeks</div><div class="dsa-detail">Rank · 240+ Solved</div></div>
+      <div class="dsa-card"><div class="dsa-num">1419</div><div class="dsa-platform">CodeChef</div><div class="dsa-detail">Rating</div></div>
+      <div class="dsa-card"><div class="dsa-num">#309</div><div class="dsa-platform">GFG Contest</div><div class="dsa-detail">Rank in Coding Contest</div></div>
+      <div class="dsa-card" ><a href="https://www.hackerrank.com/certificates/cc9fa8f51baf" target="_blank" rel="noopener noreferrer"></a><div class="dsa-num">✓</div><div class="dsa-platform">HackerRank</div><div class="dsa-detail">Certified DSA Problem Solver</div></a></div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="section-label">// let's connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <a href="mailto:prajapatirushi1704@gmail.com" class="contact-email">prajapatirushi1704@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/rushi-prajapati-43253821a/" target="_blank" class="contact-link">LinkedIn ↗</a>
+      <a href="https://leetcode.com/rushiprajapati1704" target="_blank" class="contact-link">LeetCode ↗</a>
+      <a href="https://github.com" target="_blank" class="contact-link">GitHub ↗</a>
+      <a href="https://www.geeksforgeeks.org/profile/prajapatirushi1704?tab=activity" target="_blank" class="contact-link">GeeksForGeeks ↗</a>
+    </div>
+  </section>
+  <footer>
+    <span>© 2026 Rushi Prajapati</span>
+  </footer>
+  <script>
+    const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+    function animateCursor(){cursor.style.left=mx-6+'px';cursor.style.top=my-6+'px';rx+=(mx-rx)*0.15;ry+=(my-ry)*0.15;ring.style.left=rx-18+'px';ring.style.top=ry-18+'px';requestAnimationFrame(animateCursor);}
+    animateCursor();
+    document.querySelectorAll('a,button,.skill-card,.project-card,.dsa-card').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2.5)';ring.style.transform='scale(1.5)';ring.style.opacity='0.2';});
+      el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.transform='scale(1)';ring.style.opacity='0.5';});
+    });
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+    document.querySelectorAll('.exp-item').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>
